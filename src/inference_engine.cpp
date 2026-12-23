@@ -1,4 +1,4 @@
-#include "ryzenai/inference_engine.h"
+﻿#include "ryzenai/inference_engine.h"
 #include <ort_genai.h>
 #include <ort_genai_c.h>
 #include <filesystem>
@@ -348,7 +348,7 @@ std::string InferenceEngine::detectExecutionMode() {
             }
         }
         
-        // No RyzenAI provider, no NPU config_entries → CPU
+        // No RyzenAI provider, no NPU config_entries â†’ CPU
         return "cpu";
         
     } catch (const std::exception& e) {
@@ -567,6 +567,7 @@ std::string InferenceEngine::complete(const std::string& prompt, const Generatio
         
         // Prepare the generator (persistent + KV reuse when reuse_kv is set).
         std::unique_ptr<OgaGenerator> owned;
+        reuse_kv = false;
         OgaGenerator* generator = prepareTextGenerator(input_ids, params, reuse_kv, owned);
 
         std::cout << "[InferenceEngine] Generating tokens..." << std::endl;
@@ -672,6 +673,7 @@ void InferenceEngine::streamComplete(const std::string& prompt,
 
         // Prepare the generator (persistent + KV reuse when reuse_kv is set).
         std::unique_ptr<OgaGenerator> owned;
+        reuse_kv = false;
         OgaGenerator* generator = prepareTextGenerator(input_ids, params, reuse_kv, owned);
         std::cout << "[InferenceEngine::streamComplete] prompt_length=" << input_ids.size()
                   << ", max_new_tokens=" << params.max_length
@@ -969,4 +971,5 @@ void InferenceEngine::streamCompleteMultimodal(const std::string& prompt,
 }
 
 } // namespace ryzenai
+
 
