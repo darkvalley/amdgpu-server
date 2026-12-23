@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+﻿cmake_minimum_required(VERSION 3.20)
 project(amdgpu-server VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -36,7 +36,7 @@ if(NOT DEFINED AMDGPU_PKG_ROOT)
 endif()
 
 # Pinned OGA version whose headers we vendor (package ships OGA 0.14.0).
-set(OGA_VERSION "0.14.0")
+set(OGA_VERSION "0.20.0")
 
 # ---------------------------------------------------------------------------
 # Locate / prepare the ONNX Runtime GenAI import target (OGA_LIB).
@@ -216,3 +216,4 @@ message(STATUS "  Package root:      ${AMDGPU_PKG_ROOT}")
 message(STATUS "  OGA version:       ${OGA_VERSION}")
 message(STATUS "  Output directory:  ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
 message(STATUS "==========================================================")
+
